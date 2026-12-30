@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Una voz, mil gracias</title>
+<meta name="claude:search" content="Un libro digital de agradecimiento de fin de año, con portada turquesa, fondo lila con tulipanes y detalles verde limón, páginas que se pasan como en un libro real, una introducción, siete páginas de carta con una imagen al lado y una imagen final. Quien lo abre pasa las hojas con botones, flechas o deslizando. El dueño puede cambiar textos y fotos desde la misma página. También: álbum de fotos, flipbook, tarjeta de gracias.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Yeseva+One&display=swap">
+<style id="css">
+:root{--sun:#c9adf0;--sun2:#b18de3;--red:#0a7f88;--deep:#4a2380;--foil:#d8f56a;--paper:#fffefb;--ink:#25143d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--sun);color:var(--ink);font:17px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button{font:600 17px Alegreya,Georgia,serif;min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:var(--red);color:#fff;cursor:pointer}
+button:hover{background:var(--deep)}button:disabled{opacity:.35;cursor:default}
+button.alt{background:#fff;color:var(--deep)}button.alt:hover{background:var(--foil)}
+:focus-visible{outline:3px solid #1b3fa0;outline-offset:2px}
+#app{min-height:100%;display:grid;grid-template-rows:1fr auto;overflow:hidden;background:radial-gradient(circle at 50% 42%,#e0d0f8,var(--sun) 45%,var(--sun2))}
+#stage{display:grid;place-items:center;padding:24px 16px 12px;touch-action:pan-y}
+#book{--pw:min(46vw,calc((100svh - 120px)*.75),500px);position:relative;width:calc(var(--pw)*2);height:calc(var(--pw)*1.333);perspective:2400px;transition:transform .8s ease;filter:none}
+#book.one{--pw:min(calc(100vw - 32px),calc((100svh - 120px)*.75),460px);width:var(--pw);height:clamp(calc(var(--pw)*1.333),calc(100svh - 150px),calc(var(--pw)*1.7))}
+#book.shut{transform:translateX(-25%)}#book.done{transform:translateX(25%)}
+#book.one.shut,#book.one.done{transform:none}
+.leaf{position:absolute;top:0;right:0;width:var(--pw);height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.3,1)}
+.leaf.on{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;overflow:hidden;background:var(--paper);-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:2px 8px 8px 2px;box-shadow:0 14px 26px #4a238040;display:flex;flex-direction:column}
+.face[inert]{box-shadow:none}
+.face.b{transform:rotateY(180deg);border-radius:8px 2px 2px 8px}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#25143d2e,#25143d00 9%)}
+.face.b::after{background:linear-gradient(270deg,#25143d2e,#25143d00 9%)}
+.face svg.art,.face img{display:block;width:100%;height:100%;object-fit:cover}
+.cover{background:var(--red);color:var(--foil);text-align:center}
+.cover .art{position:absolute;inset:0}
+.cover .t{position:relative;margin:auto 10% 11%;}
+.cover h1{font-size:clamp(32px,calc(var(--pw)*.115),52px)}
+.cover p{margin:14px 0 0;text-wrap:balance;font-size:18px;color:#fff}
+.cover .rim{position:absolute;inset:14px;border:2px solid var(--foil);border-radius:4px}
+.txt{flex:1;overflow-y:auto;line-height:1.42;padding:clamp(20px,calc(var(--pw)*.09),44px) clamp(20px,calc(var(--pw)*.09),46px) 6px}
+.txt.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),#0002);mask-image:linear-gradient(#000 calc(100% - 56px),#0002)}
+.txt h2{font-size:clamp(24px,calc(var(--pw)*.066),33px);color:var(--red);margin-bottom:.5em}
+.txt p{margin:0 0 .62em;white-space:pre-wrap;overflow-wrap:break-word}
+.intro .txt{padding-top:14%}.intro .txt h2{font-size:clamp(30px,calc(var(--pw)*.09),44px)}
+.first{align-items:center;justify-content:center;text-align:center;padding:10%}.first svg{width:74%;margin-bottom:12px}.first h2{font-size:clamp(28px,calc(var(--pw)*.085),42px);color:var(--red)}.first p{margin:12px 0 0;font-size:19px}
+.last .t{margin:auto 12%}.last svg{display:block;width:88%;margin:0 auto 18px}.last h2{font-size:clamp(32px,calc(var(--pw)*.1),48px)}
+.num{flex:none;text-align:center;font-size:15px;padding:4px 0 12px;color:#5f4f7a}
+.lining{background:var(--deep)}
+nav{display:flex;gap:10px 14px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 16px 18px}
+#where{min-width:112px;text-align:center;font-weight:600}
+dialog{width:min(680px,100vw);max-width:none;height:100%;max-height:none;margin:0 0 0 auto;border:0;padding:0;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#25143d99}
+#form{height:100%;display:grid;grid-template-rows:auto 1fr auto}
+#form header{padding:20px 20px 12px}#form header p{margin:6px 0 0}
+#list{overflow-y:auto;padding:0 20px 20px}
+#form footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 20px;background:var(--foil)}
+#msg{flex:1 1 180px}
+fieldset{border:0;border-top:2px solid var(--foil);margin:0;padding:18px 0}
+legend{font:400 21px "Yeseva One",Georgia,serif;color:var(--red);padding:0 10px 0 0}
+label{display:block;font-weight:600;margin-top:10px}
+input,textarea{display:block;width:100%;font:17px/1.45 Alegreya,Georgia,serif;color:var(--ink);background:#fff;border:1px solid #9a86b8;border-radius:6px;padding:9px 11px;margin-top:4px}
+textarea{min-height:120px;resize:vertical}
+.ph{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}.ph>div{width:120px;height:90px;overflow:hidden;border-radius:4px}
+.ph svg,.ph img{display:block;width:100%;height:100%;object-fit:cover}
+input[type=file]{width:auto;flex:1 1 220px;border:0;padding:6px 0;background:none}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="application/json" id="data">{
+ "title": "Una voz, mil gracias",
+ "sub": "Para Sofi Carías, por todo en este 2026",
+ "intro": {
+  "title": "Para ti, Sofi",
+  "text": "Escribo este pequeño libro para ti, con mucho cariño y desde lo más sincero de mi corazón.\n\nEres una persona muy especial en mi vida y, como siempre te lo he dicho y te lo seguiré diciendo, eres una chica genial, llena de virtudes y con un corazón muy bonito.\n\nQuiero que nunca olvides lo valiosa que eres, pero, sobre todo, el privilegio tan hermoso que tienes de ser hija de Dios. Espero que siempre puedas verte con el mismo amor con el que Él te mira.\n\nGracias por cada uno de los momentos que compartimos durante este 2026, por las risas, las conversaciones y por permitirme conocer un poquito más de ti.\n\nAhora que estamos a punto de despedir este año, no quería dejarlo terminar sin antes tener un detalle especial contigo. Quise hacer algo diferente, algo que pudieras conservar y volver a leer cuando quisieras.\n\nPorque considero que las personas bonitas de corazón merecen detalles que nazcan del corazón, y tú mereces muchas cosas bonitas en esta vida.\n\nEn las siguientes páginas encontrarás un poquito de lo que significó para mí coincidir contigo durante este año, de lo que admiro de ti y de todo lo bonito que deseo para tu vida.\n\nEspero que disfrutes leyendo estas palabras tanto como yo disfruté escribiéndolas para ti.\n\nCon mucho cariño, para ti, Sofi."
+ },
+ "pages": [
+  {
+   "title": "Qué bonito haber coincidido contigo",
+   "text": "Si alguien me preguntara cuáles fueron las cosas bonitas que me dejó este 2026, sin duda alguna, tu nombre estaría entre ellas.\n\nEs curioso cómo Dios permite que coincidamos con ciertas personas sin imaginar lo especiales que llegarán a ser en nuestra vida.\n\nQuizás nunca te lo he dicho de la manera correcta, pero me alegra muchísimo haberte conocido y haber tenido la oportunidad de compartir contigo. Gracias por permitirme conocer un poquito más de ti, de tu forma de ser y de ese corazón tan bonito que tienes.",
+   "art": 0
+  },
+  {
+   "title": "Lo que admiro de ti",
+   "text": "Hay muchas cosas que admiro de ti, Sofi, y no me refiero únicamente a lo que los demás pueden ver.\n\nAdmiro tu manera de servirle a Dios, el don tan hermoso que Él te ha dado para cantar y la forma en la que puedes transmitir tanto a través de tu voz.\n\nAdmiro tu fortaleza, tu personalidad, tu sonrisa y esas pequeñas cosas que te hacen ser tú.\n\nEspero que nunca dudes de lo valiosa que eres, incluso en aquellos días en los que te cueste reconocerlo.",
+   "art": 1
+  },
+  {
+   "title": "Los pequeños detalles",
+   "text": "Con el tiempo he aprendido que no siempre son los grandes acontecimientos los que hacen especial a una persona, sino esos pequeños detalles que uno comienza a guardar en el corazón.\n\nComo ver la luna y recordar lo mucho que te gusta, pensar en unos tulipanes o simplemente encontrar algo bonito y querer compartirlo contigo.\n\nSon pequeños detalles que quizás parezcan insignificantes, pero que hacen que, en medio de un día cualquiera, tenga una razón para sonreír.",
+   "art": 2
+  },
+  {
+   "title": "No todo tiene que ser perfecto",
+   "text": "Sé que durante este año quizás hubo momentos en los que no supe expresarme de la mejor manera, o en los que pude haber cometido algún error contigo.\n\nLa verdad es que sí me equivoqué en esos momentos de mi vida, y quiero pedirte perdón de corazón.\n\nHe aprendido que apreciar a alguien también significa respetar sus espacios, comprender sus tiempos y reconocer que siempre podemos mejorar.\n\nPor encima de cualquier circunstancia, quiero que sepas que valoro mucho tu amistad y que agradezco cada oportunidad que he tenido de compartir contigo.\n\nTal vez no soy perfecto, pero quiero estar para ti cuando lo necesites. En todo lo que yo pueda apoyarte y acompañarte, lo haré sin pensarlo dos veces.",
+   "art": 3
+  },
+  {
+   "title": "Una oración por ti",
+   "text": "Una de las maneras más bonitas que encuentro de apreciar a alguien es presentando su vida delante de Dios.\n\nMi oración por ti es que nunca te falten motivos para sonreír, que Dios sane aquello que solo Él conoce, que fortalezca tu corazón y que te acompañe en cada uno de tus sueños.\n\nQue nunca te falte su paz en medio de las dificultades, su dirección cuando no sepas qué camino tomar y su amor cuando más lo necesites.\n\nQue siempre recuerdes que eres una hija profundamente amada por tu Padre celestial.\n\n«Jehová te bendiga, y te guarde».\n\nNúmeros 6:24.",
+   "art": 4
+  },
+  {
+   "title": "Lo que deseo para tu 2027",
+   "text": "Deseo que este nuevo año esté lleno de momentos que te hagan sentir verdaderamente feliz.\n\nQue puedas cumplir tus sueños, conocer nuevos lugares, vivir experiencias bonitas, reír hasta que te duela el estómago y seguir creciendo en tu relación con Dios.\n\nDeseo que estés rodeada de personas que sepan valorar tu corazón, que te cuiden, te respeten y te impulsen a ser cada día mejor.\n\nY, si Dios lo permite, espero tener la oportunidad de seguir compartiendo contigo, creando nuevos recuerdos y conociendo un poquito más de esa persona tan especial que eres.",
+   "art": 5
+  },
+  {
+   "title": "Antes de terminar...",
+   "text": "Quería terminar este año de una manera diferente contigo.\n\nNo quería que el 2026 se despidiera sin antes agradecerte por haber formado parte de él.\n\nQuizás estas siete páginas no sean suficientes para expresar todo lo que quisiera decirte, pero cada palabra fue escrita con mucho cariño y desde lo más sincero de mi corazón.\n\nNo espero nada a cambio de este detalle. Simplemente quería regalarte algo que te recordara lo especial que eres y lo bonito que ha sido coincidir contigo.\n\nGracias por ser tú, Sofi.\n\nGracias por formar parte de mi 2026.\n\nY si algún día vuelves a abrir este pequeño libro, espero que recuerdes que, en algún momento de tu historia, alguien agradeció profundamente a Dios por haberte conocido.\n\nTe aprecio muchísimo, Sofi. 💛\n\nCon cariño,\n\nAllan.",
+   "art": 6
+  }
+ ],
+ "end": {
+  "title": "Gracias, Sofi Carías",
+  "text": "Que en este 2027 Dios cumpla los deseos de tu corazón.",
+  "art": 7
+ }
+}</script>
+<script id="code">
+{
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D=JSON.parse($('data').textContent), draft=null, pos=0, n=0, one=null, api=null;
+
+/* ---------- dibujos ---------- */
+const COL={a:['#ffe352','#f3bf12'],l:['#c9adf0','#a27ddb'],v:['#8e5bd0','#6f3fb3'],y:['#d8f56a','#b6e02e'],w:['#ffffff','#e0d0f8'],t:['#2cc4c9','#14868c']};
+const head=(x,y,k,c)=>{const [a,b]=COL[c];return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0C-28 0-32-28-25-60-14-54-5-44 0-30 5-44 14-54 25-60 32-28 28 0 0 0z" fill="${b}"/><path d="M0 0C-21-8-19-46 0-66 19-46 21-8 0 0z" fill="${a}"/></g>`};
+const tulip=(x,y,k,c,len=70,g='#8fc21f')=>`<path d="M${x} ${y}v${len}" stroke="${g}" stroke-width="${5*k}" stroke-linecap="round"/><path d="M${x} ${y+len}c${-26*k} ${-10*k} ${-32*k} ${-34*k} ${-25*k} ${-56*k} ${14*k} ${14*k} ${22*k} ${30*k} ${25*k} ${56*k}c${26*k} ${-8*k} ${30*k} ${-26*k} ${24*k} ${-44*k}c${-13*k} ${10*k} ${-21*k} ${24*k} ${-24*k} ${44*k}z" fill="${g}"/>${head(x,y,k,c)}`;
+const bunch=(x,y,L)=>L.map(([a,h,k,c])=>`<g transform="rotate(${a} ${x} ${y})"><path d="M${x} ${y}V${y-h}" stroke="#8fc21f" stroke-width="5"/>${head(x,y-h+2,k,c)}</g>`).join('');
+const leaf=(x,y,a,h,c='#b6e02e')=>`<path transform="rotate(${a} ${x} ${y})" d="M${x} ${y}q-20-${h*.5} 0-${h} 20 ${h*.5} 0 ${h}z" fill="${c}"/>`;
+const cup=(x,c,d)=>`<path d="M${x+92} 158q46 0 40 34t-52 30" fill="none" stroke="${d}" stroke-width="13"/><path d="M${x} 140h100v62q0 42-42 42h-16q-42 0-42-42z" fill="${c}"/><path d="M${x+66} 140h34v62q0 42-42 42h-12q22-20 20-104z" fill="${d}"/><ellipse cx="${x+50}" cy="140" rx="50" ry="11" fill="#4a1a12"/><path d="M${x+36} 118q-14-18 0-34t0-34M${x+64} 118q-14-18 0-34t0-34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>`;
+const bg=c=>`<rect width="300" height="400" fill="${c}"/>`, note=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="${c}"><ellipse cx="0" cy="40" rx="11" ry="8" transform="rotate(-20 0 40)"/><ellipse cx="34" cy="34" rx="11" ry="8" transform="rotate(-20 34 34)"/><path d="M6 38V4l38-8v38h-5V12L11 18v20z"/></g>`, heart=(x,y,k,c)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 10C-26-10-14-28 0-14 14-28 26-10 0 10z" fill="${c}"/>`;
+const ART=[
+()=>`${bg('#e6dafa')}<circle cx="150" cy="190" r="132" fill="#f3ecff"/><circle cx="150" cy="190" r="86" fill="#d8f56a"/><path d="M0 262q80-50 160-16t140-14V400H0z" fill="#3fb8b0"/><path d="M0 306q120-44 300 4V400H0z" fill="#0a7f88"/>${tulip(150,226,1.6,'v',122)}${heart(150,88,1.3,'#8e5bd0')}`,
+()=>`${bg('#4a2380')}<circle cx="150" cy="170" r="128" fill="#5a3196"/><circle cx="150" cy="170" r="88" fill="#6c42ab"/>${note(38,70,1.1,'#d8f56a')}${note(214,48,1.3,'#ffe352')}${note(236,190,.9,'#2cc4c9')}${note(30,214,.8,'#c9adf0')}<g transform="rotate(14 150 200)"><path d="M130 178h40l-9 150h-22z" fill="#0a7f88"/><path d="M152 178h18l-9 150h-9z" fill="#086069"/><rect x="118" y="160" width="64" height="20" rx="7" fill="#b6e02e"/><circle cx="150" cy="116" r="48" fill="#e6dafa"/><path d="M150 68a48 48 0 010 96q34-46 0-96z" fill="#b99be6"/><path d="M104 104h92M104 128h92M126 74v84M150 68v96M174 74v84" stroke="#8f7bb0" stroke-width="3"/></g><path d="M0 356q150-34 300 0v44H0z" fill="#2f1557"/>${tulip(44,326,.75,'l',54)}${tulip(96,342,.6,'t',40)}${tulip(252,330,.75,'l',50)}`,
+()=>`${bg('#2f1557')}<circle cx="172" cy="128" r="112" fill="#43247a"/><circle cx="172" cy="128" r="76" fill="#fff6c8"/><circle cx="146" cy="108" r="13" fill="#efe0a0"/><circle cx="194" cy="150" r="18" fill="#efe0a0"/><circle cx="188" cy="92" r="8" fill="#efe0a0"/><path d="M-10 178q8-24 34-18 14-26 42-10 30-4 30 28z" fill="#7a56bd"/><path d="M212 214q8-20 30-14 14-20 36-6 26-2 26 20z" fill="#7a56bd"/><path d="M0 290q150-46 300 0V400H0z" fill="#086069"/>${tulip(58,262,1,'l',90)}${tulip(244,268,1,'w',86)}${tulip(150,250,1.35,'t',112,'#b6e02e')}${tulip(102,316,.85,'y',74)}${tulip(202,320,.85,'l',74)}`,
+()=>`${bg('#5a4a9c')}<path d="M0 0h300v62q-40 26-78 4-36 30-78 2-40 26-76 0-36 18-68-6z" fill="#3c2f75"/>${Array.from({length:34},(_,i)=>`<path d="M${(i*53)%300} ${90+(i*67)%230}l-6 20" stroke="#a9c3e6" stroke-width="3" stroke-linecap="round"/>`).join('')}<path d="M80 208h140l14 134H66z" fill="#5a4a9c"/><path d="M0 340q150-30 300 0v60H0z" fill="#0a7f88"/>${tulip(150,284,1.1,'l',70,'#b6e02e')}<path d="M206 132v176q0 18 15 18t15-15" fill="none" stroke="#25143d" stroke-width="6" stroke-linecap="round" transform="rotate(8 206 200)"/><path d="M34 204a122 112 0 01244 0q-20-17-41 0-20-17-40 0-21-17-41 0-20-17-41 0-20-17-40 0-21-17-41 0z" fill="#d8f56a"/><path d="M156 92a122 112 0 01122 112q-20-17-41 0-20-17-40 0-4-70-41-112z" fill="#b6e02e"/>`,
+()=>`${bg('#0a7f88')}<circle cx="150" cy="150" r="140" fill="#1a939b"/><circle cx="150" cy="150" r="94" fill="#3fb8b0"/><circle cx="150" cy="150" r="52" fill="#fff6c8"/><path d="M150 112q-26 32-14 50 14 16 28 0 12-18-14-50z" fill="#f3bf12"/><path d="M150 136q-12 16-6 26 6 7 12 0 6-10-6-26z" fill="#fff6c8"/><rect x="126" y="184" width="48" height="96" rx="5" fill="#fff"/><path d="M156 184h13q5 0 5 5v86q0 5-5 5h-13z" fill="#e0d0f8"/><path d="M150 184v-14" stroke="#25143d" stroke-width="4"/><path d="M0 318h300v82H0z" fill="#4a2380"/><path d="M150 350q-56-34-116-14v-62q60-20 116 14z" fill="#fff"/><path d="M150 350q56-34 116-14v-62q-60-20-116 14z" fill="#e6dff2"/><path d="M26 342q66-16 124 16 58-32 124-16v12q-66-14-124 18-58-32-124-18z" fill="#8e5bd0"/><path d="M50 290q42-10 84 10M50 306q42-10 84 10M166 300q42-20 84-10M166 316q42-20 84-10" stroke="#8f7bb0" stroke-width="3" fill="none"/>`,
+()=>`${bg('#c9adf0')}<circle cx="150" cy="256" r="118" fill="#e0d0f8"/><circle cx="150" cy="256" r="72" fill="#ffe352"/><path d="M0 270L70 206q10-8 20 0l72 66 56-46q9-7 18 0l64 50V400H0z" fill="#3fb8b0"/><path d="M0 312q150-50 300-6V400H0z" fill="#0a7f88"/><path d="M96 400Q130 340 170 326T152 298h6Q216 318 188 336T196 400z" fill="#efe6fd"/><g><path d="M150 30c-46 0-68 32-68 64 0 36 42 60 56 82h24c14-22 56-46 56-82 0-32-22-64-68-64z" fill="#8e5bd0"/><path d="M150 30c-24 0-32 32-32 64 0 36 18 60 24 82h16c6-22 24-46 24-82 0-32-8-64-32-64z" fill="#d8f56a"/><path d="M150 30c30 0 68 22 68 64 0 36-42 60-56 82h-8c40-40 40-110-4-146z" fill="#25143d" opacity=".14"/><path d="M140 176l4 22M160 176l-4 22" stroke="#25143d" stroke-width="2.5"/><path d="M137 198h26l-3 20h-20z" fill="#4a2380"/></g>${tulip(34,338,.7,'v',44)}${tulip(74,350,.6,'w',36)}${tulip(262,342,.75,'t',44)}`,
+()=>`${bg('#e0d0f8')}<circle cx="150" cy="180" r="136" fill="#efe6fd"/>${bunch(150,262,[[-30,150,1,'v'],[30,150,1,'t'],[0,172,1.2,'v']])}${leaf(150,262,-16,140)}${leaf(150,262,16,132,'#8fc21f')}<path d="M36 222h228v138H36z" fill="#086069"/><path d="M66 206h168v110H66z" fill="#fff"/><path d="M86 230h128M86 246h128M86 262h84" stroke="#b99be6" stroke-width="4" stroke-linecap="round"/><path d="M36 222l114 82 114-82v138H36z" fill="#0a7f88"/><path d="M36 360l96-70q18-12 36 0l96 70z" fill="#14868c"/>${heart(150,312,1.5,'#ffe352')}`,
+()=>`<rect width="300" height="400" fill="#c9adf0"/><circle cx="150" cy="150" r="118" fill="#dcc8f8"/><circle cx="150" cy="150" r="72" fill="#e9fba0"/><path d="M0 180q70-50 150-12t150-20V400H0z" fill="#3fb8b0"/><path d="M0 220q100-40 180-6t120-10V400H0z" fill="#0a7f88"/>${[0,1,2,3,4,5,6].map(i=>tulip(18+i*44,236+i%2*8,.42,'vwtvyw'[i%6],32,'#6fcf9a')).join('')}<path d="M0 278q150-24 300 0V400H0z" fill="#086069"/>${[0,1,2,3,4].map(i=>tulip(24+i*63,300+i%2*10,.78,'wvtwv'[i],60)).join('')}${[0,1,2].map(i=>tulip(30+i*120,366-i%2*10,1.25,'vwt'[i],80,'#b6e02e')).join('')}`];
+const pic=o=>o.img?`<img src="${esc(o.img)}" alt="${esc(o.title)}">`:`<svg class="art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(ART[o.art]||ART[6])()}</svg>`;
+const mic=(x,y,k,c,d)=>`<g transform="translate(${x} ${y}) rotate(14) scale(${k})"><path d="M-17 0h34l-8 112h-18z" fill="${c}"/><path d="M3 0h14l-8 112H1z" fill="${d}"/><rect x="-27" y="-14" width="54" height="17" rx="6" fill="#b6e02e"/><circle cy="-50" r="40" fill="#e6dafa"/><path d="M0-90a40 40 0 010 80q28-38 0-80z" fill="#b99be6"/><path d="M-38-60h76M-38-40h76M-20-84v68M0-90v80M20-84v68" stroke="#8f7bb0" stroke-width="2.500"/></g>`;
+const coverArt=`<svg class="art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h16v400H0z" fill="#4a2380"/><g transform="translate(34 32) scale(.78)">${tulip(62,150,.95,'y',84)}${tulip(240,150,.95,'w',84)}${tulip(100,186,.75,'l',50)}${tulip(204,186,.75,'l',50)}${mic(158,122,1.12,'#8e5bd0','#6f3fb3')}${note(56,40,1,'#d8f56a')}${note(216,46,.9,'#c9adf0')}</g></svg>`;
+const lining=`<div class="lining" style="height:100%"><svg class="art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${Array.from({length:35},(_,i)=>tulip(30+(i%5)*60,34+(i/5|0)*57,.38,'lyt'[i%3],17,'#8fc21f')).join('')}</svg></div>`;
+
+/* ---------- libro ---------- */
+const txt=o=>`<div class="txt">${o.title?`<h2>${esc(o.title)}</h2>`:''}${String(o.text||'').split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
+/* ajusta la letra para que el texto quepa; si no cabe, se desliza */
+const more=t=>t.classList.toggle('more',t.scrollHeight-t.clientHeight-t.scrollTop>4);
+const size=()=>{for(const t of document.querySelectorAll('.txt')){let z=one?18:21;do t.style.fontSize=z+'px';while(t.scrollHeight>t.clientHeight&&(z-=.5)>=15);t.onscroll=()=>more(t);more(t)}};
+const halves=o=>{const P=String(o.text||'').split(/\n\s*\n/),T=P.join('').length;if(T<900||P.length<2)return[o];
+ let i=0,c=0;while(i<P.length-1&&c+P[i].length/2<T*.47)c+=P[i++].length;return[{title:o.title,text:P.slice(0,i).join('\n\n')},{title:'',text:P.slice(i).join('\n\n')}]};
+const faces=()=>{
+ const f=[{k:'Portada',c:'cover',h:`${coverArt}<div class="rim"></div><div class="t"><h1>${esc(D.title)}</h1><p>${esc(D.sub)}</p></div>`}];
+ if(!one)f.push({c:'',h:lining});
+ const I=halves(D.intro);
+ if(!one&&I[1])f.push({k:'Inicio',c:'first',h:`<svg viewBox="0 0 300 200" aria-hidden="true">${tulip(70,112,.9,'l',68)}${tulip(236,112,.9,'t',68)}${mic(158,92,.92,'#0a7f88','#086069')}${note(88,8,.8,'#8e5bd0')}${note(212,14,.7,'#14868c')}</svg><h2>${esc(D.title)}</h2><p>${esc(D.sub)}</p>`});
+ I.forEach(o=>f.push({k:'Introducción',c:I[1]?'':'intro',h:txt(o)}));
+ D.pages.forEach((p,i)=>{const k='Página '+(i+1);f.push({k:one?k:'',c:'pic',h:pic(p)},{k,c:'',h:txt(p)+`<div class="num">${i+1}</div>`})});
+ f.push({k:'Final',c:'pic',h:pic(D.end)},{k:one?'Final':'',c:'cover last',h:`<div class="rim"></div><div class="t"><svg viewBox="0 0 300 210" aria-hidden="true">${tulip(62,126,.95,'l',72)}${tulip(242,126,.95,'w',72)}${mic(160,96,1,'#8e5bd0','#6f3fb3')}${note(74,12,.9,'#d8f56a')}${note(218,18,.8,'#ffe352')}</svg><h2>${esc(D.end.title)}</h2><p>${esc(D.end.text)}</p></div>`});
+ if(!one)f.push({k:'Fin',c:'cover',h:`<div class="rim"></div><svg class="art" viewBox="0 0 300 400" aria-hidden="true">${tulip(150,196,1,'l',70,'#b6e02e')}</svg>`});
+ return f};
+let F=[];
+function build(){
+ F=faces();const L=[];
+ if(one)F.forEach(f=>L.push([f]));else for(let i=0;i<F.length;i+=2)L.push([F[i],F[i+1]]);
+ n=one?L.length-1:L.length;pos=Math.min(pos,n);
+ $('book').className=one?'one':'';
+ $('book').innerHTML=L.map(l=>`<div class="leaf">${l.map((f,j)=>`<section class="face ${j?'b':''} ${f.c}">${f.h}</section>`).join('')}</div>`).join('');
+ size();show(pos,true)}
+function show(p,still){
+ const old=pos;pos=Math.max(0,Math.min(n,p));const L=[...$('book').children],N=L.length;
+ L.forEach((l,i)=>{const on=i<pos,moved=!still&&on!==(i<old);
+  l.style.transition=still?'none':'';l.classList.toggle('on',on);
+  l.style.zIndex=moved?2*N+(on?-i:i):on?i:N-i;
+  clearTimeout(l.t);if(moved)l.t=setTimeout(()=>l.style.zIndex=on?i:N-i,820);
+  [...l.children].forEach((f,j)=>f.inert=one?i!==pos:j?i!==pos-1:i!==pos)});
+ $('book').classList.toggle('shut',pos===0);$('book').classList.toggle('done',!one&&pos===n);
+ const v=(one?[F[pos]]:[F[2*pos-1],F[2*pos]]).filter(f=>f&&f.k).map(f=>f.k).filter((k,i,a)=>a.indexOf(k)===i);
+ $('where').textContent=v.join(' y ').replace(/y Página/,'y').replace(/^Página (\d+ y \d)/,'Páginas $1');
+ $('prev').disabled=pos===0;$('next').textContent=pos===0?'Abrir el libro':pos===n?'Volver al inicio':'Siguiente'}
+const next=()=>show(pos===n?0:pos+1), prev=()=>show(pos-1);
+
+$('app').innerHTML=`<main id="stage"><div id="book"></div></main><nav aria-label="Páginas"><button id="prev" class="alt">Anterior</button><span id="where" aria-live="polite"></span><button id="next"></button><button id="edit" class="alt" hidden>Editar libro</button></nav>
+<dialog id="dlg" aria-labelledby="dt"><form id="form"><header><h2 id="dt">Editar libro</h2><p>Los textos y dibujos son un ejemplo: cámbialos por los tuyos.</p></header><div id="list"></div><footer><span id="msg" role="status"></span><button type="button" class="alt" id="cancel">Cancelar</button><button id="save">Guardar</button></footer></form></dialog>`;
+$('next').onclick=next;$('prev').onclick=prev;
+addEventListener('keydown',e=>{if($('dlg').open)return;if(e.key==='ArrowRight'&&pos<n)next();if(e.key==='ArrowLeft')prev()});
+let sx=null,sy=0;
+$('stage').addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+addEventListener('pointercancel',()=>sx=null);
+addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+ if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){dx<0?pos<n&&next():prev()}
+ else if(Math.abs(dx)<6&&Math.abs(dy)<6&&e.target.closest?.('.face')){const r=$('book').getBoundingClientRect(),q=(e.clientX-r.left)/r.width;q>(one?.3:.5)?pos<n&&next():prev()}});
+const fit=()=>{const o=innerWidth<680,k=halves(D.intro).length;if(o!==one){pos=one===null?0:pos?(o?Math.max(1,2*pos-k):pos+k+1>>1):0;one=o;build()}else size()};
+addEventListener('resize',fit);fit();document.fonts?.ready.then(size);
+
+/* ---------- edición (solo el dueño) ---------- */
+const fld=(p,l,v,area)=>`<label for="f-${p}">${l}</label>${area?`<textarea id="f-${p}" data-p="${p}">${esc(v)}</textarea>`:`<input id="f-${p}" data-p="${p}" value="${esc(v)}">`}`;
+const ph=(p,o)=>`<div class="ph"><div>${pic(o)}</div><input type="file" accept="image/*" id="p-${p}" data-img="${p}" aria-label="Elegir foto"></div>`;
+function form(){const d=draft;
+ $('list').innerHTML=`<fieldset><legend>Portada</legend>${fld('title','Título',d.title)}${fld('sub','Frase debajo del título',d.sub)}</fieldset>
+ <fieldset><legend>Introducción</legend>${fld('intro.title','Título',d.intro.title)}${fld('intro.text','Texto',d.intro.text,1)}</fieldset>`
+ +d.pages.map((p,i)=>`<fieldset><legend>Página ${i+1}</legend>${ph('pages.'+i,p)}${fld(`pages.${i}.title`,'Título',p.title)}${fld(`pages.${i}.text`,'Texto',p.text,1)}${d.pages.length>1?`<p><button type="button" class="alt" data-del="${i}">Quitar esta página</button></p>`:''}</fieldset>`).join('')
+ +`<p><button type="button" class="alt" id="add">Agregar otra página</button></p><fieldset><legend>Imagen final</legend>${ph('end',d.end)}${fld('end.title','Título',d.end.title)}${fld('end.text','Frase',d.end.text)}</fieldset>`}
+const at=p=>p.split('.').reduce((o,k)=>o[k],draft);
+const open=()=>{form();$('msg').textContent='';$('dlg').showModal()};
+$('edit').onclick=()=>{draft??=structuredClone(D);open()};
+$('cancel').onclick=()=>{draft=null;$('dlg').close()};
+$('list').addEventListener('input',e=>{const p=e.target.dataset.p;if(!p)return;const k=p.split('.'),l=k.pop();(k.length?at(k.join('.')):draft)[l]=e.target.value});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='add'){draft.pages.push({title:'Nueva página',text:'',art:draft.pages.length%7});form();$('f-pages.'+(draft.pages.length-1)+'.title').focus()}
+ else if(b.dataset.del){const y=$('list').scrollTop;draft.pages.splice(+b.dataset.del,1);form();$('list').scrollTop=y}});
+$('list').addEventListener('change',e=>{const p=e.target.dataset.img,file=e.target.files?.[0];if(!p||!file)return;
+ const o=at(p),box=e.target.previousElementSibling,u=URL.createObjectURL(file),im=new Image();
+ $('msg').textContent='Preparando la foto…';
+ im.onload=()=>{const s=Math.min(1,1300/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  o.img=c.toDataURL('image/jpeg',.82);box.innerHTML=pic(o);URL.revokeObjectURL(u);$('msg').textContent='Foto lista. Falta guardar.'};
+ im.onerror=()=>{URL.revokeObjectURL(u);$('msg').textContent='No pude abrir esa foto. Prueba con un JPG o PNG.'};im.src=u});
+const page=d=>{const j=JSON.stringify(d).replace(/</g,'\\u003c'),m=document.querySelector('meta[name="claude:search"]').content;
+ return `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>${esc(document.title)}</title>
+<meta name="claude:search" content="${esc(m)}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Yeseva+One&display=swap">
+<style id="css">${$('css').textContent}</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="application/json" id="data">${j}<\/script>
+<script id="code">${$('code').textContent}<\/script>
+</body>
+</html>`};
+$('form').onsubmit=async e=>{e.preventDefault();const h=page(draft);
+ if(h.length>15e6){$('msg').textContent='Son demasiadas fotos para un solo libro. Quita alguna.';return}
+ $('save').disabled=true;$('msg').textContent='Guardando…';
+ try{await api.publish(h);D=draft;draft=null;$('dlg').close();build()}
+ catch(x){$('msg').textContent=x.code==='conflict'?'Hay una versión más nueva del libro. Se está cargando.':['not_writer','not_granted','not_declared','capability_disabled'].includes(x.code)?'Desde aquí no se puede guardar. Abre el libro con tu cuenta de Claude.':'No se pudo guardar. Inténtalo otra vez en un momento.'}
+ $('save').disabled=false};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({draft,open:$('dlg').open}));
+hot?.ready?.(s=>{if(s?.draft&&s.open){draft=s.draft;open()}});
+(async()=>{try{const u=await window.claude?.use?.('user');if(!await u?.canEdit())return;api=await window.claude.use('artifact');if(api)$('edit').hidden=false}catch{}})();
+}
+</script>
+</body>
+</html>
